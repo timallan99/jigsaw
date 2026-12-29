@@ -375,7 +375,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       max-height: 88dvh;
       background: var(--bg-page);
       border: 3px solid var(--border-soft);
@@ -586,9 +586,9 @@
         <div>
           <h2 id="picModalTitle" class="text-xl font-extrabold text-[#223344]">Choose a Picture</h2>
           <p class="text-sm font-semibold text-[#556677]">
-            Loads <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture1.jpg</code>,
-            <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture2.jpg</code>, and
-            <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture3.jpg</code> from this folder.
+            Automatically loads <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture1</code> to
+            <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture6</code> in any common image format
+            (JPG, JPEG, PNG, WebP, GIF, etc.) from this folder.
           </p>
         </div>
         <button id="btnClosePicModal" type="button" class="calm-btn" aria-label="Close picture menu">
@@ -597,7 +597,7 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto flex-1">
-        <div id="pictureGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        <div id="pictureGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
 
         <!-- Easy iPad photo upload for testing or adding extra pictures on the fly -->
         <div class="mt-5 pt-4 border-t-2 border-[#E3DDD0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -620,32 +620,59 @@
   <script>
     /* =========================================================================
        PICTURE BANK CONFIGURATION
-       Place picture1.jpg, picture2.jpg, and picture3.jpg in the same folder as
-       this index.html file (or update the filenames and titles below).
+       Place picture1 through picture6 in the same folder as this index.html
+       file using any standard image format (.jpg, .jpeg, .png, .webp, .gif,
+       .avif, .bmp, .svg, .heic — lowercase or uppercase).
        If a file is not found yet, a calm built-in illustration is shown instead.
        ========================================================================= */
     const PICTURE_BANK = [
       {
         id: 'pic-1',
         title: 'Jungle Friends',
-        filename: 'picture1.jpg',
-        src: './picture1.jpg',
+        baseName: 'picture1',
         fallbackKey: 'jungle'
       },
       {
         id: 'pic-2',
         title: 'Red Steam Train',
-        filename: 'picture2.jpg',
-        src: './picture2.jpg',
+        baseName: 'picture2',
         fallbackKey: 'train'
       },
       {
         id: 'pic-3',
         title: 'Sunny Lighthouse',
-        filename: 'picture3.jpg',
-        src: './picture3.jpg',
+        baseName: 'picture3',
         fallbackKey: 'lighthouse'
+      },
+      {
+        id: 'pic-4',
+        title: 'Hot Air Balloons',
+        baseName: 'picture4',
+        fallbackKey: 'balloons'
+      },
+      {
+        id: 'pic-5',
+        title: 'Friendly Farm',
+        baseName: 'picture5',
+        fallbackKey: 'farm'
+      },
+      {
+        id: 'pic-6',
+        title: 'Deep Sea Submarine',
+        baseName: 'picture6',
+        fallbackKey: 'submarine'
       }
+    ];
+
+    // Most common formats checked first (concurrently), then additional formats & capitalized names
+    const PRIMARY_IMAGE_EXTENSIONS = [
+      'jpg', 'jpeg', 'png', 'webp',
+      'JPG', 'JPEG', 'PNG', 'WEBP'
+    ];
+
+    const EXTRA_IMAGE_EXTENSIONS = [
+      'gif', 'avif', 'jfif', 'bmp', 'svg', 'heic',
+      'GIF', 'AVIF', 'JFIF', 'BMP', 'SVG', 'HEIC'
     ];
 
     const PIECE_SIZES = [4, 6, 8];
@@ -664,8 +691,8 @@
 
     /* =========================================================================
        BUILT-IN CALM SVG PLACEHOLDER ILLUSTRATIONS
-       Shown automatically whenever picture1.jpg / picture2.jpg / picture3.jpg
-       are not yet present in the folder.
+       Shown automatically whenever picture1–picture6 are not yet present in
+       the folder.
        ========================================================================= */
     function svgToDataUrl(svgString) {
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
@@ -885,6 +912,197 @@
             <rect x="-12" y="114" width="156" height="10" fill="#FFFFFF"/>
           </g>
         </svg>
+      `),
+
+      balloons: svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#84C5EE"/>
+              <stop offset="65%" stop-color="#D9F0FD"/>
+              <stop offset="100%" stop-color="#FEF3D6"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#sky4)"/>
+          <circle cx="675" cy="105" r="50" fill="#FFD76A"/>
+          <g fill="#FFFFFF" opacity="0.92">
+            <ellipse cx="150" cy="145" rx="68" ry="26"/>
+            <ellipse cx="195" cy="133" rx="45" ry="22"/>
+            <ellipse cx="520" cy="185" rx="64" ry="24"/>
+            <ellipse cx="565" cy="175" rx="42" ry="20"/>
+          </g>
+          <!-- Rolling Hills -->
+          <path d="M0 445 Q190 365 390 435 T800 420 L800 600 L0 600 Z" fill="#89C27B"/>
+          <path d="M0 500 Q260 440 530 495 T800 480 L800 600 L0 600 Z" fill="#5FA357"/>
+          <!-- Left Hot Air Balloon -->
+          <g transform="translate(215, 210)">
+            <line x1="-18" y1="95" x2="-12" y2="128" stroke="#6E5239" stroke-width="4"/>
+            <line x1="18" y1="95" x2="12" y2="128" stroke="#6E5239" stroke-width="4"/>
+            <path d="M0 -92 C68 -92 84 -24 58 38 C42 74 28 96 20 100 L-20 100 C-28 96 -42 74 -58 38 C-84 -24 -68 -92 0 -92 Z" fill="#E0634E"/>
+            <path d="M0 -92 C34 -92 42 -24 28 38 C20 74 12 96 8 100 L-8 100 C-12 96 -20 74 -28 38 C-42 -24 -34 -92 0 -92 Z" fill="#FFD15C"/>
+            <rect x="-22" y="124" width="44" height="32" rx="7" fill="#A67449"/>
+            <rect x="-26" y="120" width="52" height="9" rx="4" fill="#8A5C35"/>
+          </g>
+          <!-- Center Tall Hot Air Balloon -->
+          <g transform="translate(430, 155)">
+            <line x1="-22" y1="112" x2="-14" y2="148" stroke="#6E5239" stroke-width="4.5"/>
+            <line x1="22" y1="112" x2="14" y2="148" stroke="#6E5239" stroke-width="4.5"/>
+            <path d="M0 -110 C82 -110 102 -28 70 46 C50 88 34 114 24 118 L-24 118 C-34 114 -50 88 -70 46 C-102 -28 -82 -110 0 -110 Z" fill="#2E7D6B"/>
+            <path d="M0 -110 C42 -110 52 -28 35 46 C25 88 15 114 10 118 L-10 118 C-15 114 -25 88 -35 46 C-52 -28 -42 -110 0 -110 Z" fill="#F9F4E8"/>
+            <path d="M-76 -16 Q0 8 76 -16 L71 8 Q0 30 -71 8 Z" fill="#F29F3D"/>
+            <rect x="-26" y="144" width="52" height="36" rx="8" fill="#A67449"/>
+            <rect x="-30" y="140" width="60" height="10" rx="4" fill="#8A5C35"/>
+          </g>
+          <!-- Right Smaller Hot Air Balloon -->
+          <g transform="translate(635, 255)">
+            <line x1="-14" y1="74" x2="-10" y2="100" stroke="#6E5239" stroke-width="3.5"/>
+            <line x1="14" y1="74" x2="10" y2="100" stroke="#6E5239" stroke-width="3.5"/>
+            <path d="M0 -72 C54 -72 66 -18 46 30 C32 58 22 75 16 78 L-16 78 C-22 75 -32 58 -46 30 C-66 -18 -54 -72 0 -72 Z" fill="#8E72BA"/>
+            <path d="M0 -72 C26 -72 32 -18 22 30 C16 58 10 75 6 78 L-6 78 C-10 75 -16 58 -22 30 C-32 -18 -26 -72 0 -72 Z" fill="#8FD3F4"/>
+            <rect x="-17" y="97" width="34" height="25" rx="6" fill="#A67449"/>
+            <rect x="-20" y="94" width="40" height="7" rx="3" fill="#8A5C35"/>
+          </g>
+        </svg>
+      `),
+
+      farm: svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#88CCF1"/>
+              <stop offset="100%" stop-color="#E7F6FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#sky5)"/>
+          <circle cx="130" cy="100" r="48" fill="#FFD66B"/>
+          <g fill="#FFFFFF" opacity="0.92">
+            <ellipse cx="430" cy="100" rx="66" ry="24"/>
+            <ellipse cx="475" cy="90" rx="44" ry="20"/>
+            <ellipse cx="660" cy="135" rx="56" ry="22"/>
+          </g>
+          <!-- Fields -->
+          <path d="M0 360 Q220 300 450 355 T800 340 L800 600 L0 600 Z" fill="#92CA7E"/>
+          <path d="M0 435 Q260 390 520 440 T800 420 L800 600 L0 600 Z" fill="#6BB05D"/>
+          <!-- Silo & Red Barn -->
+          <g transform="translate(145, 165)">
+            <rect x="235" y="42" width="74" height="196" rx="10" fill="#ECE6DA" stroke="#CFC5B4" stroke-width="4"/>
+            <path d="M235 55 A37 35 0 0 1 309 55 Z" fill="#C9443A"/>
+            <rect x="20" y="95" width="230" height="145" rx="6" fill="#C9443A"/>
+            <polygon points="4,102 60,34 210,34 266,102" fill="#A9342C"/>
+            <polygon points="60,34 135,2 210,34" fill="#A9342C"/>
+            <rect x="108" y="48" width="54" height="44" rx="6" fill="#3B2B23" stroke="#FFFFFF" stroke-width="6"/>
+            <rect x="85" y="138" width="100" height="102" rx="6" fill="#B5382F" stroke="#FFFFFF" stroke-width="7"/>
+            <line x1="88" y1="142" x2="182" y2="236" stroke="#FFFFFF" stroke-width="6"/>
+            <line x1="182" y1="142" x2="88" y2="236" stroke="#FFFFFF" stroke-width="6"/>
+          </g>
+          <!-- White Fence -->
+          <g fill="#FAF7F0">
+            <rect x="0" y="418" width="800" height="10"/>
+            <rect x="0" y="446" width="800" height="10"/>
+            <rect x="40" y="404" width="14" height="72" rx="4"/>
+            <rect x="145" y="404" width="14" height="72" rx="4"/>
+            <rect x="250" y="404" width="14" height="72" rx="4"/>
+            <rect x="355" y="404" width="14" height="72" rx="4"/>
+            <rect x="460" y="404" width="14" height="72" rx="4"/>
+            <rect x="565" y="404" width="14" height="72" rx="4"/>
+            <rect x="670" y="404" width="14" height="72" rx="4"/>
+            <rect x="760" y="404" width="14" height="72" rx="4"/>
+          </g>
+          <!-- Friendly Sheep -->
+          <g transform="translate(565, 470)">
+            <ellipse cx="0" cy="64" rx="70" ry="14" fill="#4B8B41" opacity="0.35"/>
+            <rect x="-36" y="20" width="14" height="44" rx="7" fill="#3B4048"/>
+            <rect x="22" y="20" width="14" height="44" rx="7" fill="#3B4048"/>
+            <g fill="#FFFFFF">
+              <circle cx="-34" cy="-4" r="28"/>
+              <circle cx="0" cy="-16" r="32"/>
+              <circle cx="34" cy="-4" r="28"/>
+              <circle cx="-18" cy="14" r="26"/>
+              <circle cx="20" cy="14" r="26"/>
+            </g>
+            <ellipse cx="-66" cy="-14" rx="14" ry="8" transform="rotate(-24 -66 -14)" fill="#3B4048"/>
+            <ellipse cx="-30" cy="-14" rx="14" ry="8" transform="rotate(24 -30 -14)" fill="#3B4048"/>
+            <ellipse cx="-48" cy="-4" rx="22" ry="26" fill="#3B4048"/>
+            <circle cx="-55" cy="-10" r="5" fill="#FFFFFF"/>
+            <circle cx="-41" cy="-10" r="5" fill="#FFFFFF"/>
+            <circle cx="-54" cy="-10" r="2.5" fill="#1E2630"/>
+            <circle cx="-40" cy="-10" r="2.5" fill="#1E2630"/>
+            <circle cx="-48" cy="-24" r="11" fill="#FFFFFF"/>
+          </g>
+          <!-- Green Tractor -->
+          <g transform="translate(215, 468)">
+            <rect x="-52" y="-36" width="66" height="54" rx="10" fill="#2E7D6B"/>
+            <rect x="10" y="-14" width="76" height="44" rx="10" fill="#3A967F"/>
+            <rect x="-40" y="-26" width="42" height="30" rx="6" fill="#D5F1FF"/>
+            <rect x="54" y="-44" width="12" height="32" rx="5" fill="#3B4552"/>
+            <circle cx="-18" cy="36" r="34" fill="#2B3744" stroke="#F4C542" stroke-width="10"/>
+            <circle cx="64" cy="46" r="22" fill="#2B3744" stroke="#F4C542" stroke-width="7"/>
+          </g>
+        </svg>
+      `),
+
+      submarine: svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="ocean6" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6FC2E8"/>
+              <stop offset="65%" stop-color="#3383B8"/>
+              <stop offset="100%" stop-color="#1E5885"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#ocean6)"/>
+          <!-- Sandy Seabed -->
+          <path d="M0 485 Q210 445 430 485 T800 470 L800 600 L0 600 Z" fill="#E6C98E"/>
+          <!-- Seaweed -->
+          <g stroke="#3F9A6D" stroke-width="16" stroke-linecap="round" fill="none">
+            <path d="M95 540 Q70 480 105 420 Q130 375 100 335"/>
+            <path d="M145 550 Q175 495 140 445"/>
+            <path d="M685 545 Q655 480 695 420 Q720 375 685 330"/>
+          </g>
+          <!-- Bubbles -->
+          <g fill="#FFFFFF" opacity="0.45">
+            <circle cx="235" cy="175" r="14"/>
+            <circle cx="260" cy="135" r="9"/>
+            <circle cx="520" cy="120" r="16"/>
+            <circle cx="555" cy="88" r="10"/>
+            <circle cx="620" cy="205" r="12"/>
+          </g>
+          <!-- Yellow Submarine -->
+          <g transform="translate(385, 290)">
+            <!-- Periscope -->
+            <path d="M-8 -88 L-8 -136 L26 -136" stroke="#D97E2B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="30" cy="-136" r="10" fill="#A6E3FA"/>
+            <!-- Conning Tower -->
+            <rect x="-52" y="-98" width="96" height="58" rx="22" fill="#F2B93B"/>
+            <!-- Propeller -->
+            <rect x="-175" y="-10" width="38" height="20" rx="6" fill="#D97E2B"/>
+            <ellipse cx="-182" cy="-24" rx="10" ry="26" fill="#E05C44"/>
+            <ellipse cx="-182" cy="24" rx="10" ry="26" fill="#E05C44"/>
+            <!-- Main Hull -->
+            <ellipse cx="0" cy="0" rx="165" ry="76" fill="#F7C948"/>
+            <path d="M-154 22 Q0 58 154 22 Q125 76 0 76 Q-125 76 -154 22 Z" fill="#E05C44"/>
+            <!-- Portholes -->
+            <g fill="#BFE9FF" stroke="#D97E2B" stroke-width="9">
+              <circle cx="-78" cy="-4" r="24"/>
+              <circle cx="0" cy="-4" r="24"/>
+              <circle cx="78" cy="-4" r="24"/>
+            </g>
+          </g>
+          <!-- Friendly Orange Fish -->
+          <g transform="translate(650, 265)">
+            <polygon points="34,0 64,-22 64,22" fill="#F28F3B"/>
+            <ellipse cx="0" cy="0" rx="40" ry="24" fill="#F7A048"/>
+            <circle cx="-18" cy="-5" r="6" fill="#FFFFFF"/>
+            <circle cx="-19" cy="-5" r="3" fill="#223344"/>
+          </g>
+          <!-- Friendly Teal Fish -->
+          <g transform="translate(155, 220)">
+            <polygon points="-32,0 -58,-18 -58,18" fill="#5AC2B0"/>
+            <ellipse cx="0" cy="0" rx="34" ry="20" fill="#70D6C4"/>
+            <circle cx="15" cy="-4" r="5.5" fill="#FFFFFF"/>
+            <circle cx="16" cy="-4" r="2.8" fill="#223344"/>
+          </g>
+        </svg>
       `)
     };
 
@@ -1068,7 +1286,7 @@
     }
 
     /* =========================================================================
-       LOCAL IMAGE LOADING WITH AUTOMATIC CALM FALLBACKS
+       LOCAL IMAGE LOADING (ANY COMMON IMAGE FORMAT) WITH CALM FALLBACKS
        ========================================================================= */
     function loadImageFromUrl(url) {
       return new Promise((resolve, reject) => {
@@ -1092,32 +1310,101 @@
       });
     }
 
-    async function loadBankPictures() {
-      const loaded = [];
-      for (const item of PICTURE_BANK) {
-        try {
-          const img = await loadImageFromUrl(item.src);
-          loaded.push({
-            id: item.id,
-            title: item.title,
-            filename: item.filename,
-            thumbSrc: item.src,
-            image: img,
-            isFallback: false
-          });
-        } catch (err) {
-          const fallbackUrl = FALLBACK_SVGS[item.fallbackKey] || FALLBACK_SVGS.jungle;
-          const fallbackImg = await loadImageFromUrl(fallbackUrl);
-          loaded.push({
-            id: item.id,
-            title: item.title,
-            filename: item.filename,
-            thumbSrc: fallbackUrl,
-            image: fallbackImg,
-            isFallback: true
+    // Resolves with the first promise that succeeds (broad iPad/Safari compatibility)
+    function raceToFirstSuccess(promises) {
+      return new Promise((resolve, reject) => {
+        let remaining = promises.length;
+        if (remaining === 0) {
+          reject(new Error('No image candidates'));
+          return;
+        }
+        let settled = false;
+        promises.forEach((p) => {
+          Promise.resolve(p).then(
+            (value) => {
+              if (!settled) {
+                settled = true;
+                resolve(value);
+              }
+            },
+            () => {
+              remaining -= 1;
+              if (remaining === 0 && !settled) {
+                reject(new Error('No matching image found'));
+              }
+            }
+          );
+        });
+      });
+    }
+
+    function buildCandidateFilenames(baseName, extensions, includeCapitalized) {
+      const candidates = extensions.map((ext) => `${baseName}.${ext}`);
+      if (includeCapitalized) {
+        const capName = baseName.charAt(0).toUpperCase() + baseName.slice(1);
+        if (capName !== baseName) {
+          ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'].forEach((ext) => {
+            candidates.push(`${capName}.${ext}`);
           });
         }
       }
+      return candidates;
+    }
+
+    function tryLoadCandidateList(filenames) {
+      return raceToFirstSuccess(
+        filenames.map((filename) => {
+          const src = `./${filename}`;
+          return loadImageFromUrl(src).then((image) => ({
+            image,
+            src,
+            filename
+          }));
+        })
+      );
+    }
+
+    async function findLocalPicture(baseName) {
+      try {
+        return await tryLoadCandidateList(
+          buildCandidateFilenames(baseName, PRIMARY_IMAGE_EXTENSIONS, false)
+        );
+      } catch (err) {
+        return tryLoadCandidateList(
+          buildCandidateFilenames(baseName, EXTRA_IMAGE_EXTENSIONS, true)
+        );
+      }
+    }
+
+    async function loadBankPictures() {
+      const loaded = await Promise.all(
+        PICTURE_BANK.map(async (item) => {
+          try {
+            const match = await findLocalPicture(item.baseName);
+            return {
+              id: item.id,
+              title: item.title,
+              baseName: item.baseName,
+              filename: match.filename,
+              thumbSrc: match.src,
+              image: match.image,
+              isFallback: false
+            };
+          } catch (err) {
+            const fallbackUrl = FALLBACK_SVGS[item.fallbackKey] || FALLBACK_SVGS.jungle;
+            const fallbackImg = await loadImageFromUrl(fallbackUrl);
+            return {
+              id: item.id,
+              title: item.title,
+              baseName: item.baseName,
+              filename: `${item.baseName} (any image)`,
+              thumbSrc: fallbackUrl,
+              image: fallbackImg,
+              isFallback: true
+            };
+          }
+        })
+      );
 
       state.pictures = loaded;
       renderPictureModalGrid();
@@ -2057,10 +2344,10 @@
         titleEl.textContent = pic.title;
         info.appendChild(titleEl);
 
-        if (pic.isFallback && pic.filename) {
+        if (pic.isFallback && pic.baseName) {
           const noteEl = document.createElement('div');
           noteEl.className = 'mt-1 text-xs font-bold text-[#9C6615] bg-[#FDF1DF] px-2 py-0.5 rounded-lg inline-block';
-          noteEl.textContent = `Placeholder — add ${pic.filename}`;
+          noteEl.textContent = `Placeholder — add ${pic.baseName}`;
           info.appendChild(noteEl);
         } else if (pic.filename) {
           const fileEl = document.createElement('div');
