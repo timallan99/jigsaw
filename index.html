@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F4F1EA" />
   <title>Calm Jigsaw Puzzle</title>
 
   <!-- Tailwind CSS for responsive layout utilities -->
@@ -52,6 +54,15 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+    }
+
+    /* Allow smooth text selection inside session data readout on iPad */
+    input[type="text"],
+    textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+      touch-action: auto;
     }
 
     /* Main non-scrolling iPad viewport shell */
@@ -114,25 +125,131 @@
       box-shadow: 0 4px 0 #9E5F16;
     }
 
+    .calm-btn.danger-btn {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+      color: #A43C27;
+    }
+
+    /* Single-line responsive top control bar (scales smoothly down to portrait) */
+    .topbar-wrap {
+      flex-shrink: 0;
+      padding: 6px 8px 4px;
+    }
+
+    .topbar-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(4px, 1vw, 10px);
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 5px clamp(6px, 1.2vw, 12px);
+      box-shadow: 0 2px 8px rgba(34, 51, 68, 0.05);
+      min-width: 0;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .topbar-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      display: none;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: clamp(4px, 0.85vw, 8px);
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .topbar-bar .calm-btn {
+      min-height: 42px;
+      padding: 6px clamp(8px, 1.2vw, 12px);
+      gap: 6px;
+      border-radius: 13px;
+      font-size: clamp(0.82rem, 1.2vw, 0.94rem);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-bar .calm-btn.icon-compact {
+      min-width: 42px;
+      padding-left: 9px;
+      padding-right: 9px;
+    }
+
+    .topbar-bar .calm-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Progressive label visibility so top bar ALWAYS stays on one line */
+    .lbl-sm,
+    .lbl-md,
+    .lbl-lg,
+    .lbl-xl,
+    .lbl-full-only {
+      display: none;
+    }
+
+    .lbl-short-data {
+      display: none;
+    }
+
     /* Direct 4 / 6 / 8 indicator pills inside the size toggle button */
     .size-pills {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: var(--surface-soft);
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 9px;
     }
 
     .size-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 26px;
-      padding: 0 6px;
-      border-radius: 7px;
-      font-size: 0.85rem;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--ink-muted);
       transition: background-color 0.16s ease, color 0.16s ease;
@@ -143,22 +260,118 @@
       color: #FFFFFF;
     }
 
+    /* Very narrow screens (phone portrait / narrow split view) */
+    @media (max-width: 520px) {
+      .topbar-logo {
+        display: none;
+      }
+      .topbar-bar {
+        padding: 4px 5px;
+        gap: 4px;
+        border-radius: 14px;
+      }
+      .topbar-controls {
+        gap: 4px;
+      }
+      .topbar-bar .calm-btn {
+        min-height: 38px;
+        min-width: 36px;
+        padding: 4px 6px;
+        border-radius: 11px;
+      }
+      .topbar-bar .calm-btn.icon-compact {
+        min-width: 36px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+      .topbar-bar .calm-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+      .size-pills {
+        gap: 2px;
+        padding: 2px;
+      }
+      .size-pill {
+        min-width: 21px;
+        height: 22px;
+        padding: 0 4px;
+        font-size: 0.76rem;
+      }
+    }
+
+    /* Portrait tablets (iPad Mini 744px, iPad 768px-834px) */
+    @media (min-width: 640px) {
+      .topbar-wrap {
+        padding: 7px 10px 4px;
+      }
+      .lbl-sm {
+        display: inline;
+      }
+      .lbl-short-data {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .lbl-md {
+        display: inline;
+      }
+      .topbar-bar .calm-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .lbl-lg {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .topbar-wrap {
+        padding: 8px 14px 6px;
+      }
+      .topbar-logo {
+        width: 38px;
+        height: 38px;
+      }
+      .topbar-title {
+        display: block;
+      }
+      .lbl-xl {
+        display: inline;
+      }
+      .topbar-bar .calm-btn {
+        min-height: 46px;
+      }
+    }
+
+    @media (min-width: 1220px) {
+      .lbl-short-data {
+        display: none;
+      }
+      .lbl-full-only {
+        display: inline;
+      }
+    }
+
     /* Workspace adapts cleanly between iPad landscape (side-by-side) and portrait (stacked) */
     .workspace {
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 10px 14px 14px;
+      gap: 10px;
+      padding: 6px 10px 10px;
       overflow: hidden;
     }
 
     @media (min-width: 820px) and (orientation: landscape), (min-width: 960px) {
       .workspace {
         flex-direction: row;
-        gap: 16px;
-        padding: 12px 18px 18px;
+        gap: 14px;
+        padding: 8px 14px 14px;
       }
     }
 
@@ -328,14 +541,23 @@
     #progressBadge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 4px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--sage-soft);
       color: #1D594B;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+      line-height: 1.1;
+      white-space: nowrap;
       transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    @media (min-width: 1080px) {
+      #progressBadge {
+        margin-top: 2px;
+        padding: 3px 10px;
+      }
     }
 
     #progressBadge.badge-pop {
@@ -360,7 +582,7 @@
       animation: bannerRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Picture Picker Modal */
+    /* Modals (Picture Picker & Objective Session Data) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -376,7 +598,7 @@
     .modal-card {
       width: 100%;
       max-width: 780px;
-      max-height: 88dvh;
+      max-height: 90dvh;
       background: var(--bg-page);
       border: 3px solid var(--border-soft);
       border-radius: 26px;
@@ -386,26 +608,134 @@
       overflow: hidden;
     }
 
+    .modal-card.data-modal-card {
+      max-width: 860px;
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    /* Image-only picture cards in selection menu */
     .pic-card {
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: block;
+      padding: 0;
       background: var(--surface);
-      border: 3px solid var(--border-soft);
+      border: 4px solid var(--border-soft);
       border-radius: 20px;
       overflow: hidden;
       cursor: pointer;
-      text-align: left;
       transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .pic-card:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .pic-card.selected-pic {
       border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(46, 125, 107, 0.26);
+    }
+
+    /* Objective Session Data modal components */
+    .data-metric {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid #EFEAE0;
+      font-size: 0.9rem;
+    }
+
+    .data-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .data-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .data-log-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .data-log-table td {
+      padding: 8px 10px;
+      border-top: 1px solid #EFEAE0;
+      color: var(--ink);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .data-plaintext {
+      width: 100%;
+      border: 2px solid var(--border-soft);
+      border-radius: 14px;
+      background: #FCFBF8;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      line-height: 1.5;
+      min-height: 190px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .data-plaintext:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(46, 125, 107, 0.18);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill.done {
       background: var(--sage-soft);
-      box-shadow: 0 0 0 4px rgba(46, 125, 107, 0.20);
+      color: #1D594B;
+    }
+
+    .status-pill.partial {
+      background: var(--amber-soft);
+      color: #9C5F13;
     }
 
     /* Gentle, clear keyframe animations */
@@ -449,50 +779,74 @@
         transform: translate(-50%, 0) scale(1);
       }
     }
+
+    /* Clean print view for Objective Session Data */
+    #dataPrintArea {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        height: auto;
+        overflow: visible;
+        background: #FFFFFF;
+      }
+      .app-shell,
+      #dragLayer,
+      #pictureModal,
+      #dataModal {
+        display: none !important;
+      }
+      #dataPrintArea {
+        display: block !important;
+        padding: 24px;
+        color: #111827;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        white-space: pre-wrap;
+        line-height: 1.55;
+        font-size: 13pt;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top calm control bar -->
-    <header class="flex-shrink-0 px-3 sm:px-5 pt-2.5 pb-1.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white/85 border-2 border-[#D9D2C3] rounded-2xl px-3 py-2 shadow-sm">
-        <!-- Active picture title & progress -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-[#E2F1EC] text-[#2E7D6B] flex items-center justify-center flex-shrink-0" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <!-- Top calm single-line control bar -->
+    <header class="topbar-wrap">
+      <div class="topbar-bar">
+        <!-- App icon & compact progress -->
+        <div class="topbar-brand">
+          <div class="topbar-logo" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19.5 11h-1V7.5A2.5 2.5 0 0 0 16 5h-3.5V4a2 2 0 1 0-4 0v1H5a2.5 2.5 0 0 0-2.5 2.5V11h1a2 2 0 1 1 0 4h-1v3.5A2.5 2.5 0 0 0 5 21h3.5v-1a2 2 0 1 1 4 0v1H16a2.5 2.5 0 0 0 2.5-2.5V15h1a2 2 0 1 0 0-4Z"/>
             </svg>
           </div>
-          <div class="min-w-0">
-            <h1 id="currentPicTitle" class="text-base sm:text-lg font-extrabold text-[#223344] truncate leading-tight">
-              Jungle Friends
-            </h1>
-            <div class="mt-0.5 flex items-center gap-2">
-              <span id="progressBadge">0 of 4 placed</span>
-            </div>
+          <div class="topbar-title-wrap">
+            <h1 class="topbar-title">Calm Jigsaw</h1>
+            <span id="progressBadge" aria-live="polite">0/4</span>
           </div>
         </div>
 
-        <!-- Primary action buttons -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btnPictures" type="button" class="calm-btn" aria-label="Choose a picture">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Primary action buttons (always one line) -->
+        <div class="topbar-controls">
+          <button id="btnPictures" type="button" class="calm-btn" aria-label="Choose a picture" title="Choose a picture">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3"/>
               <circle cx="8.5" cy="8.5" r="1.5"/>
               <path d="m21 15-5-5L5 21"/>
             </svg>
-            <span>Pictures</span>
+            <span class="lbl-sm">Pictures</span>
           </button>
 
           <!-- Direct one-tap size toggle: 4 -> 6 -> 8 -->
-          <button id="btnSize" type="button" class="calm-btn" aria-label="Toggle number of pieces between 4, 6, and 8">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="btnSize" type="button" class="calm-btn" aria-label="Toggle number of pieces between 4, 6, and 8" title="Change number of pieces">
+            <svg class="lbl-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5"/>
               <rect x="14" y="3" width="7" height="7" rx="1.5"/>
               <rect x="3" y="14" width="7" height="7" rx="1.5"/>
               <rect x="14" y="14" width="7" height="7" rx="1.5"/>
             </svg>
-            <span>Pieces</span>
+            <span class="lbl-lg">Pieces</span>
             <span class="size-pills" aria-hidden="true">
               <span class="size-pill active-step" data-step="4">4</span>
               <span class="size-pill" data-step="6">6</span>
@@ -500,34 +854,68 @@
             </span>
           </button>
 
-          <button id="btnHint" type="button" class="calm-btn active-toggle" aria-pressed="true" aria-label="Toggle picture hint">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="btnHint" type="button" class="calm-btn active-toggle" aria-pressed="true" aria-label="Toggle picture hint" title="Toggle picture hint">
+            <svg id="hintIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
-            <span id="hintBtnLabel">Hint: On</span>
+            <svg id="hintIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+            <span class="lbl-md">Hint<span id="hintStateSuffix" class="lbl-xl">: On</span></span>
           </button>
 
-          <button id="btnSound" type="button" class="calm-btn active-toggle" aria-pressed="true" aria-label="Toggle sound effects">
-            <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="btnSound" type="button" class="calm-btn active-toggle icon-compact" aria-pressed="true" aria-label="Toggle sound effects" title="Toggle sound">
+            <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
             </svg>
-            <svg id="soundIconOff" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <line x1="23" y1="9" x2="17" y2="15"/>
               <line x1="17" y1="9" x2="23" y2="15"/>
             </svg>
-            <span id="soundBtnLabel">Sound</span>
+            <span id="soundBtnLabel" class="lbl-lg">Sound</span>
           </button>
 
-          <button id="btnRestart" type="button" class="calm-btn" aria-label="Restart current puzzle">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="btnRestart" type="button" class="calm-btn icon-compact" aria-label="Restart current puzzle" title="Restart puzzle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
-            <span class="hidden sm:inline">Restart</span>
+            <span class="lbl-xl">Restart</span>
+          </button>
+
+          <!-- Clinician Objective Session Data button -->
+          <button id="btnSessionData" type="button" class="calm-btn" aria-label="Open objective session data" title="Session Data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <path d="M9 12h6"/>
+              <path d="M9 16h6"/>
+            </svg>
+            <span class="lbl-short-data">Data</span>
+            <span class="lbl-full-only">Session Data</span>
+          </button>
+
+          <!-- Fullscreen toggle (auto-hidden on browsers without Fullscreen API or standalone Home Screen apps) -->
+          <button id="btnFullscreen" type="button" class="calm-btn icon-compact hidden" aria-pressed="false" aria-label="Toggle full screen" title="Full Screen">
+            <svg id="fsIconEnter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+            <svg id="fsIconExit" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 14 10 14 10 20"/>
+              <polyline points="20 10 14 10 14 4"/>
+              <line x1="14" y1="10" x2="21" y2="3"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -579,43 +967,151 @@
   <!-- Layer for floating dragged piece -->
   <div id="dragLayer" aria-hidden="true"></div>
 
-  <!-- Picture Picker Modal -->
+  <!-- Picture Picker Modal (Clean visual-only picture grid) -->
   <div id="pictureModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="picModalTitle">
     <div class="modal-card">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 bg-white border-b-2 border-[#E3DDD0]">
-        <div>
-          <h2 id="picModalTitle" class="text-xl font-extrabold text-[#223344]">Choose a Picture</h2>
-          <p class="text-sm font-semibold text-[#556677]">
-            Automatically loads <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture1</code> to
-            <code class="px-1.5 py-0.5 bg-[#ECE7DC] rounded text-[#223344]">picture6</code> in any common image format
-            (JPG, JPEG, PNG, WebP, GIF, etc.) from this folder.
-          </p>
-        </div>
-        <button id="btnClosePicModal" type="button" class="calm-btn" aria-label="Close picture menu">
-          Close
-        </button>
-      </div>
-
-      <div class="p-4 sm:p-5 overflow-y-auto flex-1">
-        <div id="pictureGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
-
-        <!-- Easy iPad photo upload for testing or adding extra pictures on the fly -->
-        <div class="mt-5 pt-4 border-t-2 border-[#E3DDD0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p class="text-sm font-semibold text-[#556677]">
-            Want to try other photos right now? Add them straight from your iPad library:
-          </p>
-          <label class="calm-btn primary-btn flex-shrink-0 cursor-pointer">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-white border-b-2 border-[#E3DDD0]">
+        <h2 id="picModalTitle" class="text-xl font-extrabold text-[#223344]">Choose a Picture</h2>
+        <div class="flex items-center gap-2">
+          <label class="calm-btn primary-btn flex-shrink-0 cursor-pointer" aria-label="Add photos from iPad">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14"/>
               <path d="M5 12h14"/>
             </svg>
-            <span>Add Photos from iPad</span>
+            <span>Add Photos</span>
             <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" />
           </label>
+          <button id="btnClosePicModal" type="button" class="calm-btn" aria-label="Close picture menu">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 modal-scroll flex-1">
+        <div id="pictureGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Objective Session Data Modal -->
+  <div id="dataModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card data-modal-card">
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-white border-b-2 border-[#E3DDD0]">
+        <div>
+          <h2 id="dataModalTitle" class="text-xl font-extrabold text-[#223344]">Objective Session Data</h2>
+          <p id="dataSessionMeta" class="text-xs sm:text-sm font-bold text-[#556677]"></p>
+        </div>
+        <button id="btnCloseDataModal" type="button" class="calm-btn" aria-label="Close session data">
+          Close
+        </button>
+      </div>
+
+      <!-- Scrollable objective metrics -->
+      <div class="p-4 sm:p-5 modal-scroll flex-1 space-y-4">
+        <!-- Top Headline Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="data-metric">
+            <div id="metricPuzzles" class="text-xl font-extrabold text-[#2E7D6B]">0</div>
+            <div id="metricPuzzlesSub" class="text-xs font-bold text-[#556677]">Puzzles completed</div>
+          </div>
+          <div class="data-metric">
+            <div id="metricAccuracy" class="text-xl font-extrabold text-[#223344]">—</div>
+            <div id="metricAttemptsSub" class="text-xs font-bold text-[#556677]">0 / 0 attempts</div>
+          </div>
+          <div class="data-metric">
+            <div id="metricFirstTry" class="text-xl font-extrabold text-[#223344]">—</div>
+            <div id="metricFirstTrySub" class="text-xs font-bold text-[#556677]">First-try pieces</div>
+          </div>
+          <div class="data-metric">
+            <div id="metricErrors" class="text-xl font-extrabold text-[#223344]">0</div>
+            <div id="metricPaceSub" class="text-xs font-bold text-[#556677]">Incorrect attempts</div>
+          </div>
+        </div>
+
+        <!-- Input Method & Task Condition Breakdowns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="data-card">
+            <div class="text-xs font-extrabold uppercase tracking-wide text-[#556677] mb-1.5">
+              Input Method
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Drag-and-Drop</span>
+              <span id="breakdownDrag" class="font-extrabold text-[#223344]">0 / 0</span>
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Tap-to-Place</span>
+              <span id="breakdownTap" class="font-extrabold text-[#223344]">0 / 0</span>
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Piece Counts Used</span>
+              <span id="breakdownSizes" class="font-extrabold text-[#223344]">—</span>
+            </div>
+          </div>
+
+          <div class="data-card">
+            <div class="text-xs font-extrabold uppercase tracking-wide text-[#556677] mb-1.5">
+              Settings During Attempts
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Visual Hint ON</span>
+              <span id="breakdownHintOn" class="font-extrabold text-[#223344]">0 / 0</span>
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Visual Hint OFF</span>
+              <span id="breakdownHintOff" class="font-extrabold text-[#223344]">0 / 0</span>
+            </div>
+            <div class="data-row">
+              <span class="font-bold text-[#556677]">Audio Feedback</span>
+              <span id="breakdownAudio" class="font-extrabold text-[#223344]">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Puzzle Chronological Log -->
+        <div class="data-card p-0 overflow-hidden">
+          <div class="px-3.5 py-2.5 border-b border-[#EFEAE0] flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-[#556677]">
+              Puzzle-by-Puzzle Log
+            </span>
+          </div>
+          <div id="puzzleLogContainer" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- Plain-text copyable objective readout -->
+        <div class="data-card">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="dataPlainText" class="text-xs font-extrabold uppercase tracking-wide text-[#556677]">
+              Plain-Text Objective Summary (For O / A Clinical Notes)
+            </label>
+          </div>
+          <textarea id="dataPlainText" class="data-plaintext" readonly rows="10"></textarea>
+        </div>
+      </div>
+
+      <!-- Footer Export & Reset Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-5 py-3.5 bg-white border-t-2 border-[#E3DDD0]">
+        <button id="btnDataResetSession" type="button" class="calm-btn danger-btn">
+          Reset Session Data
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnDataPrint" type="button" class="calm-btn">
+            Print
+          </button>
+          <button id="btnDataDownload" type="button" class="calm-btn">
+            Download .txt
+          </button>
+          <button id="btnDataCopy" type="button" class="calm-btn primary-btn px-5">
+            Copy Objective Data
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Hidden clean print container -->
+  <div id="dataPrintArea" aria-hidden="true"></div>
 
   <script>
     /* =========================================================================
@@ -626,45 +1122,14 @@
        If a file is not found yet, a calm built-in illustration is shown instead.
        ========================================================================= */
     const PICTURE_BANK = [
-      {
-        id: 'pic-1',
-        title: 'Jungle Friends',
-        baseName: 'picture1',
-        fallbackKey: 'jungle'
-      },
-      {
-        id: 'pic-2',
-        title: 'Red Steam Train',
-        baseName: 'picture2',
-        fallbackKey: 'train'
-      },
-      {
-        id: 'pic-3',
-        title: 'Sunny Lighthouse',
-        baseName: 'picture3',
-        fallbackKey: 'lighthouse'
-      },
-      {
-        id: 'pic-4',
-        title: 'Hot Air Balloons',
-        baseName: 'picture4',
-        fallbackKey: 'balloons'
-      },
-      {
-        id: 'pic-5',
-        title: 'Friendly Farm',
-        baseName: 'picture5',
-        fallbackKey: 'farm'
-      },
-      {
-        id: 'pic-6',
-        title: 'Deep Sea Submarine',
-        baseName: 'picture6',
-        fallbackKey: 'submarine'
-      }
+      { id: 'pic-1', label: 'Picture 1', baseName: 'picture1', fallbackKey: 'jungle' },
+      { id: 'pic-2', label: 'Picture 2', baseName: 'picture2', fallbackKey: 'train' },
+      { id: 'pic-3', label: 'Picture 3', baseName: 'picture3', fallbackKey: 'lighthouse' },
+      { id: 'pic-4', label: 'Picture 4', baseName: 'picture4', fallbackKey: 'balloons' },
+      { id: 'pic-5', label: 'Picture 5', baseName: 'picture5', fallbackKey: 'farm' },
+      { id: 'pic-6', label: 'Picture 6', baseName: 'picture6', fallbackKey: 'submarine' }
     ];
 
-    // Most common formats checked first (concurrently), then additional formats & capitalized names
     const PRIMARY_IMAGE_EXTENSIONS = [
       'jpg', 'jpeg', 'png', 'webp',
       'JPG', 'JPEG', 'PNG', 'WEBP'
@@ -677,7 +1142,6 @@
 
     const PIECE_SIZES = [4, 6, 8];
 
-    // Adapts grid shape for portrait vs landscape photos so pieces remain chunky
     function getGridForBoard(pieceCount, boardW, boardH) {
       const isPortrait = boardH > boardW * 1.05;
       if (pieceCount === 6) {
@@ -691,8 +1155,6 @@
 
     /* =========================================================================
        BUILT-IN CALM SVG PLACEHOLDER ILLUSTRATIONS
-       Shown automatically whenever picture1–picture6 are not yet present in
-       the folder.
        ========================================================================= */
     function svgToDataUrl(svgString) {
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
@@ -719,7 +1181,6 @@
             <ellipse cx="430" cy="135" rx="54" ry="22"/>
           </g>
           <path d="M0 370 Q200 320 400 365 T800 355 L800 600 L0 600 Z" fill="url(#grass1)"/>
-          <!-- Palm trees -->
           <path d="M90 420 Q110 290 125 180" stroke="#8E6240" stroke-width="24" stroke-linecap="round" fill="none"/>
           <g fill="#3E8E41">
             <ellipse cx="75" cy="175" rx="62" ry="20" transform="rotate(-20 75 175)"/>
@@ -731,7 +1192,6 @@
             <ellipse cx="628" cy="215" rx="56" ry="18" transform="rotate(-18 628 215)"/>
             <ellipse cx="722" cy="212" rx="56" ry="18" transform="rotate(20 722 212)"/>
           </g>
-          <!-- Cheerful Purple Hippo -->
           <g transform="translate(275, 375)">
             <ellipse cx="0" cy="105" rx="95" ry="20" fill="#3B7A38" opacity="0.35"/>
             <rect x="-58" y="45" width="34" height="58" rx="16" fill="#8C6BB1"/>
@@ -754,7 +1214,6 @@
             <ellipse cx="-82" cy="-10" rx="22" ry="14" transform="rotate(-35 -82 -10)" fill="#9E7CC1"/>
             <ellipse cx="82" cy="-10" rx="22" ry="14" transform="rotate(35 82 -10)" fill="#9E7CC1"/>
           </g>
-          <!-- Happy Tan Dog -->
           <g transform="translate(525, 400)">
             <ellipse cx="0" cy="86" rx="74" ry="16" fill="#3B7A38" opacity="0.35"/>
             <path d="M55 24 Q92 -10 82 -34" stroke="#D99B52" stroke-width="14" stroke-linecap="round" fill="none"/>
@@ -775,7 +1234,6 @@
             <rect x="-32" y="-6" width="64" height="12" rx="6" fill="#D94B43"/>
             <circle cx="0" cy="8" r="7" fill="#FFD15C"/>
           </g>
-          <!-- Cheerful Jungle Flowers -->
           <g transform="translate(135, 515)">
             <circle cx="0" cy="-14" r="10" fill="#FF8DA1"/>
             <circle cx="14" cy="0" r="10" fill="#FF8DA1"/>
@@ -803,16 +1261,13 @@
           </defs>
           <rect width="800" height="600" fill="url(#sky2)"/>
           <circle cx="120" cy="105" r="48" fill="#FFD966"/>
-          <!-- Hills -->
           <path d="M0 370 Q190 250 380 350 T800 330 L800 600 L0 600 Z" fill="#89C27B"/>
           <path d="M0 440 Q260 360 520 435 T800 415 L800 600 L0 600 Z" fill="#63A359"/>
-          <!-- Stone Bridge -->
           <rect x="0" y="425" width="800" height="175" fill="#B9A996"/>
           <rect x="0" y="415" width="800" height="16" fill="#8F7F6E"/>
           <path d="M70 600 L70 505 A75 75 0 0 1 220 505 L220 600 Z" fill="#5D9AC2"/>
           <path d="M325 600 L325 505 A75 75 0 0 1 475 505 L475 600 Z" fill="#5D9AC2"/>
           <path d="M580 600 L580 505 A75 75 0 0 1 730 505 L730 600 Z" fill="#5D9AC2"/>
-          <!-- Fluffy Steam Puffs -->
           <g fill="#FFFFFF" opacity="0.94">
             <circle cx="245" cy="195" r="24"/>
             <circle cx="285" cy="165" r="32"/>
@@ -820,7 +1275,6 @@
             <circle cx="408" cy="135" r="36"/>
             <circle cx="470" cy="128" r="28"/>
           </g>
-          <!-- Red Steam Locomotive -->
           <g transform="translate(155, 225)">
             <rect x="52" y="12" width="32" height="58" rx="6" fill="#324150"/>
             <rect x="44" y="4" width="48" height="16" rx="6" fill="#22303C"/>
@@ -832,14 +1286,12 @@
             <rect x="18" y="138" width="325" height="22" rx="8" fill="#2B3945"/>
             <rect x="78" y="96" width="110" height="14" rx="7" fill="#F4C542"/>
             <polygon points="18,160 -18,176 18,176" fill="#F4C542"/>
-            <!-- Wheels -->
             <g fill="#2B3945" stroke="#F4C542" stroke-width="7">
               <circle cx="68" cy="166" r="26"/>
               <circle cx="145" cy="166" r="26"/>
               <circle cx="242" cy="162" r="32"/>
               <circle cx="308" cy="168" r="22"/>
             </g>
-            <!-- Carriage -->
             <rect x="342" y="142" width="30" height="10" fill="#2B3945"/>
             <rect x="366" y="42" width="190" height="108" rx="12" fill="#3D7EA6"/>
             <rect x="358" y="32" width="206" height="18" rx="9" fill="#2B3945"/>
@@ -874,7 +1326,6 @@
             <ellipse cx="225" cy="100" rx="44" ry="20"/>
             <ellipse cx="450" cy="96" rx="52" ry="20"/>
           </g>
-          <!-- Calm Ocean -->
           <rect x="0" y="385" width="800" height="215" fill="url(#sea3)"/>
           <g stroke="#8FD0F4" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.65">
             <path d="M50 445 Q90 432 130 445 T210 445"/>
@@ -882,10 +1333,8 @@
             <path d="M220 525 Q275 510 330 525 T440 525"/>
             <path d="M550 548 Q605 533 660 548 T760 548"/>
           </g>
-          <!-- Rocky Island -->
           <path d="M45 435 Q120 330 265 345 Q350 355 390 435 Z" fill="#6F8C58"/>
           <path d="M30 435 Q120 385 250 398 Q340 405 405 435 Z" fill="#8C8375"/>
-          <!-- Red & White Striped Lighthouse -->
           <g transform="translate(150, 96)">
             <polygon points="48,96 112,96 130,275 30,275" fill="#FFFFFF"/>
             <polygon points="43,142 117,142 122,188 38,188" fill="#D4483B"/>
@@ -896,14 +1345,12 @@
             <circle cx="80" cy="6" r="7" fill="#2A3B4C"/>
             <rect x="66" y="232" width="28" height="43" rx="12" fill="#2A3B4C"/>
             <circle cx="80" cy="120" r="10" fill="#2A3B4C"/>
-            <!-- Cottage next to lighthouse -->
             <rect x="122" y="208" width="96" height="67" rx="6" fill="#FAF6EE"/>
             <polygon points="114,210 170,168 226,210" fill="#D4483B"/>
             <rect x="158" y="232" width="26" height="43" rx="5" fill="#3D7EA6"/>
             <rect x="132" y="226" width="18" height="18" rx="3" fill="#9BD3F2"/>
             <rect x="190" y="226" width="18" height="18" rx="3" fill="#9BD3F2"/>
           </g>
-          <!-- Cheerful Sailboat -->
           <g transform="translate(530, 315)">
             <rect x="56" y="-25" width="8" height="145" fill="#5D4430"/>
             <polygon points="64,-18 148,96 64,96" fill="#FFFFFF"/>
@@ -931,10 +1378,8 @@
             <ellipse cx="520" cy="185" rx="64" ry="24"/>
             <ellipse cx="565" cy="175" rx="42" ry="20"/>
           </g>
-          <!-- Rolling Hills -->
           <path d="M0 445 Q190 365 390 435 T800 420 L800 600 L0 600 Z" fill="#89C27B"/>
           <path d="M0 500 Q260 440 530 495 T800 480 L800 600 L0 600 Z" fill="#5FA357"/>
-          <!-- Left Hot Air Balloon -->
           <g transform="translate(215, 210)">
             <line x1="-18" y1="95" x2="-12" y2="128" stroke="#6E5239" stroke-width="4"/>
             <line x1="18" y1="95" x2="12" y2="128" stroke="#6E5239" stroke-width="4"/>
@@ -943,7 +1388,6 @@
             <rect x="-22" y="124" width="44" height="32" rx="7" fill="#A67449"/>
             <rect x="-26" y="120" width="52" height="9" rx="4" fill="#8A5C35"/>
           </g>
-          <!-- Center Tall Hot Air Balloon -->
           <g transform="translate(430, 155)">
             <line x1="-22" y1="112" x2="-14" y2="148" stroke="#6E5239" stroke-width="4.5"/>
             <line x1="22" y1="112" x2="14" y2="148" stroke="#6E5239" stroke-width="4.5"/>
@@ -953,7 +1397,6 @@
             <rect x="-26" y="144" width="52" height="36" rx="8" fill="#A67449"/>
             <rect x="-30" y="140" width="60" height="10" rx="4" fill="#8A5C35"/>
           </g>
-          <!-- Right Smaller Hot Air Balloon -->
           <g transform="translate(635, 255)">
             <line x1="-14" y1="74" x2="-10" y2="100" stroke="#6E5239" stroke-width="3.5"/>
             <line x1="14" y1="74" x2="10" y2="100" stroke="#6E5239" stroke-width="3.5"/>
@@ -980,10 +1423,8 @@
             <ellipse cx="475" cy="90" rx="44" ry="20"/>
             <ellipse cx="660" cy="135" rx="56" ry="22"/>
           </g>
-          <!-- Fields -->
           <path d="M0 360 Q220 300 450 355 T800 340 L800 600 L0 600 Z" fill="#92CA7E"/>
           <path d="M0 435 Q260 390 520 440 T800 420 L800 600 L0 600 Z" fill="#6BB05D"/>
-          <!-- Silo & Red Barn -->
           <g transform="translate(145, 165)">
             <rect x="235" y="42" width="74" height="196" rx="10" fill="#ECE6DA" stroke="#CFC5B4" stroke-width="4"/>
             <path d="M235 55 A37 35 0 0 1 309 55 Z" fill="#C9443A"/>
@@ -995,7 +1436,6 @@
             <line x1="88" y1="142" x2="182" y2="236" stroke="#FFFFFF" stroke-width="6"/>
             <line x1="182" y1="142" x2="88" y2="236" stroke="#FFFFFF" stroke-width="6"/>
           </g>
-          <!-- White Fence -->
           <g fill="#FAF7F0">
             <rect x="0" y="418" width="800" height="10"/>
             <rect x="0" y="446" width="800" height="10"/>
@@ -1008,7 +1448,6 @@
             <rect x="670" y="404" width="14" height="72" rx="4"/>
             <rect x="760" y="404" width="14" height="72" rx="4"/>
           </g>
-          <!-- Friendly Sheep -->
           <g transform="translate(565, 470)">
             <ellipse cx="0" cy="64" rx="70" ry="14" fill="#4B8B41" opacity="0.35"/>
             <rect x="-36" y="20" width="14" height="44" rx="7" fill="#3B4048"/>
@@ -1029,7 +1468,6 @@
             <circle cx="-40" cy="-10" r="2.5" fill="#1E2630"/>
             <circle cx="-48" cy="-24" r="11" fill="#FFFFFF"/>
           </g>
-          <!-- Green Tractor -->
           <g transform="translate(215, 468)">
             <rect x="-52" y="-36" width="66" height="54" rx="10" fill="#2E7D6B"/>
             <rect x="10" y="-14" width="76" height="44" rx="10" fill="#3A967F"/>
@@ -1051,15 +1489,12 @@
             </linearGradient>
           </defs>
           <rect width="800" height="600" fill="url(#ocean6)"/>
-          <!-- Sandy Seabed -->
           <path d="M0 485 Q210 445 430 485 T800 470 L800 600 L0 600 Z" fill="#E6C98E"/>
-          <!-- Seaweed -->
           <g stroke="#3F9A6D" stroke-width="16" stroke-linecap="round" fill="none">
             <path d="M95 540 Q70 480 105 420 Q130 375 100 335"/>
             <path d="M145 550 Q175 495 140 445"/>
             <path d="M685 545 Q655 480 695 420 Q720 375 685 330"/>
           </g>
-          <!-- Bubbles -->
           <g fill="#FFFFFF" opacity="0.45">
             <circle cx="235" cy="175" r="14"/>
             <circle cx="260" cy="135" r="9"/>
@@ -1067,35 +1502,27 @@
             <circle cx="555" cy="88" r="10"/>
             <circle cx="620" cy="205" r="12"/>
           </g>
-          <!-- Yellow Submarine -->
           <g transform="translate(385, 290)">
-            <!-- Periscope -->
             <path d="M-8 -88 L-8 -136 L26 -136" stroke="#D97E2B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <circle cx="30" cy="-136" r="10" fill="#A6E3FA"/>
-            <!-- Conning Tower -->
             <rect x="-52" y="-98" width="96" height="58" rx="22" fill="#F2B93B"/>
-            <!-- Propeller -->
             <rect x="-175" y="-10" width="38" height="20" rx="6" fill="#D97E2B"/>
             <ellipse cx="-182" cy="-24" rx="10" ry="26" fill="#E05C44"/>
             <ellipse cx="-182" cy="24" rx="10" ry="26" fill="#E05C44"/>
-            <!-- Main Hull -->
             <ellipse cx="0" cy="0" rx="165" ry="76" fill="#F7C948"/>
             <path d="M-154 22 Q0 58 154 22 Q125 76 0 76 Q-125 76 -154 22 Z" fill="#E05C44"/>
-            <!-- Portholes -->
             <g fill="#BFE9FF" stroke="#D97E2B" stroke-width="9">
               <circle cx="-78" cy="-4" r="24"/>
               <circle cx="0" cy="-4" r="24"/>
               <circle cx="78" cy="-4" r="24"/>
             </g>
           </g>
-          <!-- Friendly Orange Fish -->
           <g transform="translate(650, 265)">
             <polygon points="34,0 64,-22 64,22" fill="#F28F3B"/>
             <ellipse cx="0" cy="0" rx="40" ry="24" fill="#F7A048"/>
             <circle cx="-18" cy="-5" r="6" fill="#FFFFFF"/>
             <circle cx="-19" cy="-5" r="3" fill="#223344"/>
           </g>
-          <!-- Friendly Teal Fish -->
           <g transform="translate(155, 220)">
             <polygon points="-32,0 -58,-18 -58,18" fill="#5AC2B0"/>
             <ellipse cx="0" cy="0" rx="34" ry="20" fill="#70D6C4"/>
@@ -1104,6 +1531,61 @@
           </g>
         </svg>
       `)
+    };
+
+    /* =========================================================================
+       OBJECTIVE SESSION TELEMETRY (FACTUAL INPUT & ACCURACY DATA ONLY)
+       ========================================================================= */
+    function createPuzzleRecord(pictureLabel, pieceCount) {
+      return {
+        pictureLabel: pictureLabel || 'Picture',
+        pieceCount: pieceCount || 4,
+        startedAt: null,
+        endedAt: null,
+        correct: 0,
+        incorrect: 0,
+        firstTryCorrect: 0,
+        dragCorrect: 0,
+        dragIncorrect: 0,
+        tapCorrect: 0,
+        tapIncorrect: 0,
+        hintOnCorrect: 0,
+        hintOnIncorrect: 0,
+        hintOffCorrect: 0,
+        hintOffIncorrect: 0,
+        soundOnAttempts: 0,
+        soundOffAttempts: 0,
+        completed: false,
+        logged: false
+      };
+    }
+
+    function createFreshSession() {
+      return {
+        startedAt: new Date(),
+        totalCorrect: 0,
+        totalIncorrect: 0,
+        firstTryCorrect: 0,
+        dragCorrect: 0,
+        dragIncorrect: 0,
+        tapCorrect: 0,
+        tapIncorrect: 0,
+        hintOnCorrect: 0,
+        hintOnIncorrect: 0,
+        hintOffCorrect: 0,
+        hintOffIncorrect: 0,
+        soundOnAttempts: 0,
+        soundOffAttempts: 0,
+        puzzlesCompleted: 0,
+        pieceCountsUsed: new Set(),
+        puzzleHistory: [],
+        currentPuzzle: createPuzzleRecord('Picture 1', 4)
+      };
+    }
+
+    const dataModalState = {
+      resetConfirmTimer: null,
+      resetArmed: false
     };
 
     /* =========================================================================
@@ -1129,11 +1611,11 @@
       wrongRipple: null,
       floatingStars: [],
       animFrameId: null,
-      drag: null
+      drag: null,
+      session: createFreshSession()
     };
 
     const els = {
-      currentPicTitle: document.getElementById('currentPicTitle'),
       progressBadge: document.getElementById('progressBadge'),
       boardStageWrap: document.getElementById('boardStageWrap'),
       boardStage: document.getElementById('boardStage'),
@@ -1146,18 +1628,48 @@
       btnPictures: document.getElementById('btnPictures'),
       btnSize: document.getElementById('btnSize'),
       btnHint: document.getElementById('btnHint'),
-      hintBtnLabel: document.getElementById('hintBtnLabel'),
+      hintIconOn: document.getElementById('hintIconOn'),
+      hintIconOff: document.getElementById('hintIconOff'),
+      hintStateSuffix: document.getElementById('hintStateSuffix'),
+      btnFullscreen: document.getElementById('btnFullscreen'),
+      fsIconEnter: document.getElementById('fsIconEnter'),
+      fsIconExit: document.getElementById('fsIconExit'),
       btnSound: document.getElementById('btnSound'),
       soundBtnLabel: document.getElementById('soundBtnLabel'),
       soundIconOn: document.getElementById('soundIconOn'),
       soundIconOff: document.getElementById('soundIconOff'),
       btnRestart: document.getElementById('btnRestart'),
+      btnSessionData: document.getElementById('btnSessionData'),
       btnPlayAgain: document.getElementById('btnPlayAgain'),
       btnNextPicture: document.getElementById('btnNextPicture'),
       pictureModal: document.getElementById('pictureModal'),
       pictureGrid: document.getElementById('pictureGrid'),
       btnClosePicModal: document.getElementById('btnClosePicModal'),
-      photoUploadInput: document.getElementById('photoUploadInput')
+      photoUploadInput: document.getElementById('photoUploadInput'),
+      dataModal: document.getElementById('dataModal'),
+      dataSessionMeta: document.getElementById('dataSessionMeta'),
+      btnCloseDataModal: document.getElementById('btnCloseDataModal'),
+      metricPuzzles: document.getElementById('metricPuzzles'),
+      metricPuzzlesSub: document.getElementById('metricPuzzlesSub'),
+      metricAccuracy: document.getElementById('metricAccuracy'),
+      metricAttemptsSub: document.getElementById('metricAttemptsSub'),
+      metricFirstTry: document.getElementById('metricFirstTry'),
+      metricFirstTrySub: document.getElementById('metricFirstTrySub'),
+      metricErrors: document.getElementById('metricErrors'),
+      metricPaceSub: document.getElementById('metricPaceSub'),
+      breakdownDrag: document.getElementById('breakdownDrag'),
+      breakdownTap: document.getElementById('breakdownTap'),
+      breakdownSizes: document.getElementById('breakdownSizes'),
+      breakdownHintOn: document.getElementById('breakdownHintOn'),
+      breakdownHintOff: document.getElementById('breakdownHintOff'),
+      breakdownAudio: document.getElementById('breakdownAudio'),
+      puzzleLogContainer: document.getElementById('puzzleLogContainer'),
+      dataPlainText: document.getElementById('dataPlainText'),
+      btnDataResetSession: document.getElementById('btnDataResetSession'),
+      btnDataPrint: document.getElementById('btnDataPrint'),
+      btnDataDownload: document.getElementById('btnDataDownload'),
+      btnDataCopy: document.getElementById('btnDataCopy'),
+      dataPrintArea: document.getElementById('dataPrintArea')
     };
 
     const boardCtx = els.boardCanvas.getContext('2d');
@@ -1185,7 +1697,6 @@
       }
     }
 
-    // Soft marimba-like tap when selecting or toggling
     function playSelectTone() {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1204,7 +1715,6 @@
       osc.stop(now + 0.16);
     }
 
-    // Clear, friendly two-tone wooden "bonk-bonk" when placed in the wrong spot
     function playWrongSound() {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1232,7 +1742,6 @@
       });
     }
 
-    // Cheerful ascending 3-note chime + sparkle when a piece snaps into the right spot
     function playCorrectSound() {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1257,7 +1766,6 @@
       });
     }
 
-    // Warm celebratory fanfare on puzzle completion
     function playCompletionFanfare() {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1310,7 +1818,6 @@
       });
     }
 
-    // Resolves with the first promise that succeeds (broad iPad/Safari compatibility)
     function raceToFirstSuccess(promises) {
       return new Promise((resolve, reject) => {
         let remaining = promises.length;
@@ -1383,9 +1890,8 @@
             const match = await findLocalPicture(item.baseName);
             return {
               id: item.id,
-              title: item.title,
+              label: item.label,
               baseName: item.baseName,
-              filename: match.filename,
               thumbSrc: match.src,
               image: match.image,
               isFallback: false
@@ -1395,9 +1901,8 @@
             const fallbackImg = await loadImageFromUrl(fallbackUrl);
             return {
               id: item.id,
-              title: item.title,
+              label: item.label,
               baseName: item.baseName,
-              filename: `${item.baseName} (any image)`,
               thumbSrc: fallbackUrl,
               image: fallbackImg,
               isFallback: true
@@ -1411,9 +1916,6 @@
       buildPuzzle();
     }
 
-    /* Pre-render the active photo cleanly onto a board-sized offscreen canvas.
-       Using 5-argument drawImage (no source crop rect) prevents Safari/iPad's
-       high-resolution JPEG & EXIF zoomed-corner bug. */
     function buildBoardImageCanvas() {
       const pic = state.pictures[state.currentPictureIndex];
       if (!pic || !pic.image) {
@@ -1478,7 +1980,6 @@
       const len = Math.hypot(dx, dy);
       const ux = dx / len;
       const uy = dy / len;
-      // Perpendicular normal pointing outward for clockwise edges
       const nx = uy * tabDir;
       const ny = -ux * tabDir;
 
@@ -1526,10 +2027,9 @@
        ========================================================================= */
     function computeBoardDimensions() {
       const wrapRect = els.boardStageWrap.getBoundingClientRect();
-      const availW = Math.max(240, wrapRect.width - 16);
-      const availH = Math.max(190, wrapRect.height - 16);
+      const availW = Math.max(240, wrapRect.width - 8);
+      const availH = Math.max(190, wrapRect.height - 8);
 
-      // Match the board's aspect ratio to the active photo so the whole picture is visible
       const pic = state.pictures[state.currentPictureIndex];
       let targetRatio = 4 / 3;
       if (pic && pic.image) {
@@ -1588,7 +2088,6 @@
 
         octx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Clip to exact interlocking silhouette and slice cleanly from fitted board image
         traceJigsawPath(octx, pad, pad, pw, ph, p.top, p.right, p.bottom, p.left);
         octx.save();
         octx.clip();
@@ -1601,7 +2100,6 @@
         );
         octx.restore();
 
-        // Crisp inner highlight & gentle outline so piece edges are easy to see
         traceJigsawPath(octx, pad, pad, pw, ph, p.top, p.right, p.bottom, p.left);
         octx.lineWidth = 2.6;
         octx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
@@ -1631,7 +2129,10 @@
     function updateProgressBadge(pop) {
       const placed = state.pieces.filter((p) => p.placed).length;
       const total = state.pieces.length;
-      els.progressBadge.textContent = `${placed} of ${total} placed`;
+      els.progressBadge.textContent = window.innerWidth >= 1080
+        ? `${placed} of ${total} placed`
+        : `${placed}/${total}`;
+      els.progressBadge.setAttribute('aria-label', `${placed} of ${total} pieces placed`);
       if (pop) {
         els.progressBadge.classList.remove('badge-pop');
         void els.progressBadge.offsetWidth;
@@ -1659,10 +2160,12 @@
       state.rewardBursts = [];
       state.wrongRipple = null;
       state.floatingStars = [];
+      archiveCurrentPuzzleIfPartial();
+      state.session.currentPuzzle = createPuzzleRecord(pic.label, state.pieceCount);
+
       els.completionBanner.classList.add('hidden');
       els.boardStage.classList.remove('wrong-board-shake', 'correct-board-glow');
 
-      els.currentPicTitle.textContent = pic.title;
       updateSizeToggleUI();
       setHelperText('Drag a piece or tap to place');
 
@@ -1673,7 +2176,6 @@
       state.cols = cols;
       state.rows = rows;
 
-      // Generate matching interior horizontal & vertical jigsaw tabs (+1 or -1)
       const hSeams = Array.from({ length: rows - 1 }, () =>
         Array.from({ length: cols }, () => (Math.random() < 0.5 ? 1 : -1))
       );
@@ -1695,6 +2197,7 @@
             right: c === cols - 1 ? 0 : vSeams[r][c],
             placed: false,
             placedAt: 0,
+            hadIncorrectAttempt: false,
             pw: 0,
             ph: 0,
             padX: 0,
@@ -1727,7 +2230,6 @@
         return;
       }
 
-      // Size tray thumbnails generously so they are chunky and easy to tap or grab
       const isCompact = window.innerWidth < 820;
       const maxThumb = isCompact
         ? (state.pieceCount >= 8 ? 82 : 96)
@@ -1776,11 +2278,9 @@
       boardCtx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       boardCtx.clearRect(0, 0, w, h);
 
-      // 1. Calm warm paper background
       boardCtx.fillStyle = '#F7F4EC';
       boardCtx.fillRect(0, 0, w, h);
 
-      // 2. Faint guide picture when Hint is On
       if (state.hintEnabled && state.boardImageCanvas) {
         boardCtx.save();
         boardCtx.globalAlpha = 0.30;
@@ -1788,7 +2288,6 @@
         boardCtx.restore();
       }
 
-      // 3. Soft dashed outlines of unplaced slots
       boardCtx.save();
       boardCtx.setLineDash([7, 6]);
       boardCtx.lineWidth = 1.6;
@@ -1801,7 +2300,6 @@
       });
       boardCtx.restore();
 
-      // 4. Placed pieces with gentle pop-in and glow when just snapped
       state.pieces.forEach((p) => {
         if (!p.placed || !p.canvas) return;
         const elapsed = now - p.placedAt;
@@ -1824,7 +2322,6 @@
 
         boardCtx.drawImage(p.canvas, drawX, drawY, drawW, drawH);
 
-        // Warm golden-green snap outline glow
         if (elapsed >= 0 && elapsed < 750) {
           const glowAlpha = Math.max(0, 1 - elapsed / 750);
           traceJigsawPath(boardCtx, p.col * pw, p.row * ph, pw, ph, p.top, p.right, p.bottom, p.left);
@@ -1835,7 +2332,6 @@
         boardCtx.restore();
       });
 
-      // 5. Smoothly fade in the seamless finished picture on completion
       if (state.isCompleted && state.boardImageCanvas) {
         boardCtx.save();
         boardCtx.globalAlpha = state.completionFade;
@@ -1843,7 +2339,6 @@
         boardCtx.restore();
       }
 
-      // 6. Per-piece mini-reward star burst & rising checkmark badge
       state.rewardBursts = state.rewardBursts.filter((burst) => now - burst.start < 900);
       state.rewardBursts.forEach((burst) => {
         const progress = (now - burst.start) / 900;
@@ -1862,7 +2357,6 @@
           boardCtx.restore();
         });
 
-        // Cheerful rising green checkmark badge
         const badgeAlpha = progress < 0.7 ? 1 : Math.max(0, (1 - progress) / 0.3);
         const badgeScale = progress < 0.18 ? 0.5 + (progress / 0.18) * 0.65 : 1.05 - progress * 0.1;
         const badgeY = burst.y - progress * 32;
@@ -1892,7 +2386,6 @@
         boardCtx.restore();
       });
 
-      // 7. Pulsing coral "try again" ring & gentle X on wrong drop
       if (state.wrongRipple) {
         const elapsed = now - state.wrongRipple.start;
         if (elapsed < 650) {
@@ -1991,7 +2484,6 @@
 
       ensureAnimationLoop();
 
-      // Let the player admire the completed picture for a moment before showing the banner
       setTimeout(() => {
         if (state.isCompleted) {
           els.completionBanner.classList.remove('hidden');
@@ -2013,7 +2505,6 @@
 
       let keepRunning = false;
 
-      // Animate recently snapped pieces, reward bursts, or wrong ripple
       const hasRecentPlace = state.pieces.some((p) => p.placed && now - p.placedAt < 760);
       if (hasRecentPlace || state.rewardBursts.length > 0 || state.wrongRipple) {
         keepRunning = true;
@@ -2051,16 +2542,123 @@
     }
 
     /* =========================================================================
+       OBJECTIVE SESSION TRACKING HELPERS
+       ========================================================================= */
+    function markPuzzleStartIfNeeded() {
+      const cp = state.session.currentPuzzle;
+      if (cp && !cp.startedAt) {
+        cp.startedAt = Date.now();
+      }
+    }
+
+    function getRecordDurationSec(rec) {
+      if (!rec || !rec.startedAt) return 0;
+      const endTs = rec.endedAt || Date.now();
+      return Math.max(1, Math.round((endTs - rec.startedAt) / 1000));
+    }
+
+    function snapshotPuzzleRecord(rec, statusLabel) {
+      return {
+        pictureLabel: rec.pictureLabel,
+        pieceCount: rec.pieceCount,
+        status: statusLabel,
+        completed: rec.completed,
+        correct: rec.correct,
+        incorrect: rec.incorrect,
+        firstTryCorrect: rec.firstTryCorrect,
+        dragCorrect: rec.dragCorrect,
+        dragIncorrect: rec.dragIncorrect,
+        tapCorrect: rec.tapCorrect,
+        tapIncorrect: rec.tapIncorrect,
+        hintOnCorrect: rec.hintOnCorrect,
+        hintOnIncorrect: rec.hintOnIncorrect,
+        hintOffCorrect: rec.hintOffCorrect,
+        hintOffIncorrect: rec.hintOffIncorrect,
+        soundOnAttempts: rec.soundOnAttempts,
+        soundOffAttempts: rec.soundOffAttempts,
+        durationSec: getRecordDurationSec(rec)
+      };
+    }
+
+    function archiveCurrentPuzzleIfPartial() {
+      const cp = state.session.currentPuzzle;
+      if (!cp || cp.logged) return;
+      if (cp.correct + cp.incorrect === 0) return;
+      cp.logged = true;
+      state.session.puzzleHistory.push(
+        snapshotPuzzleRecord(cp, `Incomplete (${cp.correct}/${cp.pieceCount} placed)`)
+      );
+    }
+
+    function recordPlacementAttempt(isCorrect, inputMode, isFirstTry) {
+      const now = Date.now();
+      const s = state.session;
+      const cp = s.currentPuzzle;
+      if (!cp.startedAt) cp.startedAt = now;
+      cp.endedAt = now;
+      s.pieceCountsUsed.add(state.pieceCount);
+
+      if (isCorrect) {
+        s.totalCorrect += 1;
+        cp.correct += 1;
+        if (isFirstTry) {
+          s.firstTryCorrect += 1;
+          cp.firstTryCorrect += 1;
+        }
+        if (inputMode === 'tap') {
+          s.tapCorrect += 1;
+          cp.tapCorrect += 1;
+        } else {
+          s.dragCorrect += 1;
+          cp.dragCorrect += 1;
+        }
+        if (state.hintEnabled) {
+          s.hintOnCorrect += 1;
+          cp.hintOnCorrect += 1;
+        } else {
+          s.hintOffCorrect += 1;
+          cp.hintOffCorrect += 1;
+        }
+      } else {
+        s.totalIncorrect += 1;
+        cp.incorrect += 1;
+        if (inputMode === 'tap') {
+          s.tapIncorrect += 1;
+          cp.tapIncorrect += 1;
+        } else {
+          s.dragIncorrect += 1;
+          cp.dragIncorrect += 1;
+        }
+        if (state.hintEnabled) {
+          s.hintOnIncorrect += 1;
+          cp.hintOnIncorrect += 1;
+        } else {
+          s.hintOffIncorrect += 1;
+          cp.hintOffIncorrect += 1;
+        }
+      }
+
+      if (state.soundEnabled) {
+        s.soundOnAttempts += 1;
+        cp.soundOnAttempts += 1;
+      } else {
+        s.soundOffAttempts += 1;
+        cp.soundOffAttempts += 1;
+      }
+    }
+
+    /* =========================================================================
        PLACEMENT LOGIC (CORRECT MINI-REWARD & WRONG SHAKE + SOUND)
        ========================================================================= */
-    function placePieceCorrectly(piece) {
+    function placePieceCorrectly(piece, inputMode) {
       piece.placed = true;
       piece.placedAt = performance.now();
       state.selectedPieceId = null;
 
+      recordPlacementAttempt(true, inputMode, !piece.hadIncorrectAttempt);
+
       playCorrectSound();
 
-      // Brief calm green border glow on the board
       els.boardStage.classList.remove('correct-board-glow');
       void els.boardStage.offsetWidth;
       els.boardStage.classList.add('correct-board-glow');
@@ -2077,17 +2675,25 @@
 
       const allPlaced = state.pieces.every((p) => p.placed);
       if (allPlaced) {
+        const s = state.session;
+        const cp = s.currentPuzzle;
+        cp.completed = true;
+        cp.logged = true;
+        s.puzzlesCompleted += 1;
+        s.puzzleHistory.push(snapshotPuzzleRecord(cp, 'Completed'));
         startCompletionCelebration();
       } else {
         setHelperText('Great match! Try another piece.');
       }
     }
 
-    function triggerWrongFeedback(piece, boardX, boardY, ghostEl) {
+    function triggerWrongFeedback(piece, boardX, boardY, ghostEl, inputMode) {
+      piece.hadIncorrectAttempt = true;
+      recordPlacementAttempt(false, inputMode, false);
+
       playWrongSound();
       setHelperText('Not quite there — try another spot!');
 
-      // 1. Pulse coral X ring on the board where it was attempted
       state.wrongRipple = {
         x: Math.max(24, Math.min(state.boardW - 24, boardX)),
         y: Math.max(24, Math.min(state.boardH - 24, boardY)),
@@ -2095,13 +2701,11 @@
       };
       ensureAnimationLoop();
 
-      // 2. Wobble the board frame briefly
       els.boardStage.classList.remove('wrong-board-shake');
       void els.boardStage.offsetWidth;
       els.boardStage.classList.add('wrong-board-shake');
       setTimeout(() => els.boardStage.classList.remove('wrong-board-shake'), 480);
 
-      // 3. Shake the tray tile for this piece
       const trayTile = els.trayGrid.querySelector(`[data-piece-id="${piece.id}"]`);
       if (trayTile) {
         trayTile.classList.remove('wrong-piece-shake');
@@ -2110,7 +2714,6 @@
         setTimeout(() => trayTile.classList.remove('wrong-piece-shake'), 520);
       }
 
-      // 4. If dropped via drag, shake the floating piece right where it was dropped before clearing it
       if (ghostEl) {
         ghostEl.classList.add('ghost-wrong-shake');
         setTimeout(() => {
@@ -2141,7 +2744,8 @@
       if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
 
       e.preventDefault();
-      getAudioCtx(); // Unlock audio cleanly on first touch on iPad Safari
+      getAudioCtx();
+      markPuzzleStartIfNeeded();
 
       state.drag = {
         piece,
@@ -2183,7 +2787,6 @@
     function positionDragGhost(ghost, clientX, clientY, piece, isTouch) {
       const logicalW = piece.pw + piece.padX * 2;
       const logicalH = piece.ph + piece.padY * 2;
-      // Lift slightly above a finger on touchscreens so the player can see the piece clearly
       const liftY = isTouch ? Math.min(46, piece.ph * 0.28) : 0;
       const left = clientX - logicalW / 2;
       const top = clientY - logicalH / 2 - liftY;
@@ -2231,7 +2834,6 @@
       state.drag = null;
       sourceEl.classList.remove('dragging-source');
 
-      // Case 1: Quick tap on a tray piece -> select/deselect for Tap-to-Place mode
       if (!hasMoved) {
         if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
         if (state.selectedPieceId === piece.id) {
@@ -2246,7 +2848,6 @@
         return;
       }
 
-      // Case 2: Dragged & dropped -> check if dropped over the puzzle board
       const liftY = isTouch ? Math.min(46, piece.ph * 0.28) : 0;
       const dropClientX = e.clientX;
       const dropClientY = e.clientY - liftY;
@@ -2259,7 +2860,6 @@
         dropClientY <= boardRect.bottom + 36;
 
       if (!insideBoard) {
-        // Quietly returned to tray with no wrong-placement alert
         if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
         return;
       }
@@ -2271,19 +2871,17 @@
       const targetCenterX = piece.col * pw + pw / 2;
       const targetCenterY = piece.row * ph + ph / 2;
 
-      // Generous magnetic snap radius for forgiving iPad play
       const snapRadius = Math.max(pw, ph) * 0.48;
       const distance = Math.hypot(boardX - targetCenterX, boardY - targetCenterY);
 
       if (distance <= snapRadius) {
         if (ghostEl && ghostEl.parentNode) ghostEl.parentNode.removeChild(ghostEl);
-        placePieceCorrectly(piece);
+        placePieceCorrectly(piece, 'drag');
       } else {
-        triggerWrongFeedback(piece, boardX, boardY, ghostEl);
+        triggerWrongFeedback(piece, boardX, boardY, ghostEl, 'drag');
       }
     }
 
-    // Tap-to-Place handler on the board canvas
     function onBoardPointerDown(e) {
       if (state.isCompleted || !state.selectedPieceId) return;
       const piece = state.pieces.find((p) => p.id === state.selectedPieceId && !p.placed);
@@ -2307,14 +2905,14 @@
         Math.hypot(boardX - targetCenterX, boardY - targetCenterY) <= Math.max(pw, ph) * 0.46;
 
       if (closeEnough) {
-        placePieceCorrectly(piece);
+        placePieceCorrectly(piece, 'tap');
       } else {
-        triggerWrongFeedback(piece, boardX, boardY, null);
+        triggerWrongFeedback(piece, boardX, boardY, null, 'tap');
       }
     }
 
     /* =========================================================================
-       PICTURE PICKER MODAL & IPAD PHOTO UPLOAD
+       PICTURE PICKER MODAL (VISUAL-ONLY CARDS) & IPAD PHOTO UPLOAD
        ========================================================================= */
     function renderPictureModalGrid() {
       els.pictureGrid.innerHTML = '';
@@ -2323,6 +2921,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'pic-card';
+        card.setAttribute('aria-label', `Select ${pic.label}`);
         if (index === state.currentPictureIndex) {
           card.classList.add('selected-pic');
         }
@@ -2332,32 +2931,11 @@
 
         const img = document.createElement('img');
         img.src = pic.thumbSrc;
-        img.alt = pic.title;
+        img.alt = pic.label;
         img.className = 'w-full h-full object-cover block';
         thumbWrap.appendChild(img);
 
-        const info = document.createElement('div');
-        info.className = 'p-3';
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'font-extrabold text-base text-[#223344] truncate';
-        titleEl.textContent = pic.title;
-        info.appendChild(titleEl);
-
-        if (pic.isFallback && pic.baseName) {
-          const noteEl = document.createElement('div');
-          noteEl.className = 'mt-1 text-xs font-bold text-[#9C6615] bg-[#FDF1DF] px-2 py-0.5 rounded-lg inline-block';
-          noteEl.textContent = `Placeholder — add ${pic.baseName}`;
-          info.appendChild(noteEl);
-        } else if (pic.filename) {
-          const fileEl = document.createElement('div');
-          fileEl.className = 'mt-1 text-xs font-bold text-[#2E7D6B]';
-          fileEl.textContent = pic.filename;
-          info.appendChild(fileEl);
-        }
-
         card.appendChild(thumbWrap);
-        card.appendChild(info);
 
         card.addEventListener('click', () => {
           state.currentPictureIndex = index;
@@ -2390,11 +2968,10 @@
         try {
           const objectUrl = URL.createObjectURL(file);
           const img = await loadImageFromUrl(objectUrl);
-          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'My Photo';
+          const nextNum = state.pictures.length + 1;
           state.pictures.push({
             id: `upload-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            title: cleanName,
-            filename: 'Added from iPad',
+            label: `Picture ${nextNum}`,
             thumbSrc: objectUrl,
             image: img,
             isFallback: false
@@ -2418,12 +2995,448 @@
     }
 
     /* =========================================================================
+       OBJECTIVE SESSION DATA VIEW & EXPORT
+       ========================================================================= */
+    function formatDuration(seconds) {
+      if (!seconds || seconds < 1) return '0 sec';
+      if (seconds < 60) return `${seconds} sec`;
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return secs > 0 ? `${mins} min ${secs} sec` : `${mins} min`;
+    }
+
+    function formatRatio(correct, total) {
+      if (total === 0) return '0 / 0';
+      const pct = Math.round((correct / total) * 100);
+      return `${correct} / ${total} (${pct}%)`;
+    }
+
+    function getHintLabelForRecord(rec) {
+      const onTotal = rec.hintOnCorrect + rec.hintOnIncorrect;
+      const offTotal = rec.hintOffCorrect + rec.hintOffIncorrect;
+      if (onTotal > 0 && offTotal > 0) return `Mixed (${onTotal} ON / ${offTotal} OFF)`;
+      if (onTotal > 0) return 'ON';
+      if (offTotal > 0) return 'OFF';
+      return '—';
+    }
+
+    function getAllRecordedPuzzles() {
+      const list = state.session.puzzleHistory.slice();
+      const cp = state.session.currentPuzzle;
+      if (cp && !cp.logged && (cp.correct + cp.incorrect > 0)) {
+        list.push(snapshotPuzzleRecord(cp, `In progress (${cp.correct}/${cp.pieceCount} placed)`));
+      }
+      return list;
+    }
+
+    function getTotalActiveDurationSec(allPuzzles) {
+      return allPuzzles.reduce((sum, item) => sum + (item.durationSec || 0), 0);
+    }
+
+    function buildObjectivePlainText() {
+      const s = state.session;
+      const allPuzzles = getAllRecordedPuzzles();
+      const totalAttempts = s.totalCorrect + s.totalIncorrect;
+      const totalDurationSec = getTotalActiveDurationSec(allPuzzles);
+      const dragTotal = s.dragCorrect + s.dragIncorrect;
+      const tapTotal = s.tapCorrect + s.tapIncorrect;
+      const hintOnTotal = s.hintOnCorrect + s.hintOnIncorrect;
+      const hintOffTotal = s.hintOffCorrect + s.hintOffIncorrect;
+      const sizesList = Array.from(s.pieceCountsUsed).sort((a, b) => a - b);
+
+      const dateStr = s.startedAt.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      const timeStr = s.startedAt.toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const lines = [
+        'OBJECTIVE SESSION DATA — CALM JIGSAW',
+        `Date: ${dateStr} | Start Time: ${timeStr}`,
+        `Active Play Duration: ${totalAttempts > 0 ? formatDuration(totalDurationSec) : '0 sec (no attempts recorded)'}`
+      ];
+
+      if (totalAttempts === 0) {
+        lines.push(
+          '',
+          'SUMMARY',
+          `- Current Settings: ${state.pieceCount}-piece board | Visual Hint: ${state.hintEnabled ? 'ON' : 'OFF'} | Sound: ${state.soundEnabled ? 'ON' : 'Muted'}`,
+          '- Placement Attempts: 0'
+        );
+        return lines.join('\n');
+      }
+
+      const avgSecPerPiece = s.totalCorrect > 0
+        ? (totalDurationSec / s.totalCorrect).toFixed(1)
+        : null;
+
+      lines.push(
+        '',
+        'SUMMARY',
+        `- Puzzles Completed: ${s.puzzlesCompleted} (Total puzzles attempted: ${allPuzzles.length})`,
+        `- Piece Counts Used: ${sizesList.map((n) => `${n}-piece`).join(', ')}`,
+        `- Overall Placement Accuracy: ${formatRatio(s.totalCorrect, totalAttempts)}`,
+        `- First-Try Piece Accuracy: ${formatRatio(s.firstTryCorrect, s.totalCorrect)}`,
+        `- Incorrect Placement Attempts: ${s.totalIncorrect}`,
+        `- Average Time per Correct Piece: ${avgSecPerPiece !== null ? `${avgSecPerPiece} sec` : 'N/A'}`,
+        '',
+        'INPUT METHOD',
+        `- Drag-and-Drop: ${formatRatio(s.dragCorrect, dragTotal)}`,
+        `- Tap-to-Place: ${formatRatio(s.tapCorrect, tapTotal)}`,
+        '',
+        'VISUAL HINT CONDITION',
+        `- Hint ON: ${formatRatio(s.hintOnCorrect, hintOnTotal)}`,
+        `- Hint OFF: ${formatRatio(s.hintOffCorrect, hintOffTotal)}`,
+        '',
+        'AUDIO FEEDBACK',
+        `- Sound ON: ${s.soundOnAttempts} / ${totalAttempts} attempts`,
+        `- Muted: ${s.soundOffAttempts} / ${totalAttempts} attempts`,
+        '',
+        'PUZZLE LOG'
+      );
+
+      allPuzzles.forEach((p, idx) => {
+        const pTotal = p.correct + p.incorrect;
+        const pDrag = p.dragCorrect + p.dragIncorrect;
+        const pTap = p.tapCorrect + p.tapIncorrect;
+        const firstTryStr = p.correct > 0 ? `${p.firstTryCorrect}/${p.correct} first-try` : '0 placed';
+        lines.push(
+          `${idx + 1}. ${p.pictureLabel} | ${p.pieceCount} pieces | ${p.status} | Accuracy: ${formatRatio(p.correct, pTotal)} (${firstTryStr}) | Drag: ${pDrag}, Tap: ${pTap} | Hint: ${getHintLabelForRecord(p)} | ${formatDuration(p.durationSec)}`
+        );
+      });
+
+      return lines.join('\n');
+    }
+
+    function renderSessionDataModal() {
+      const s = state.session;
+      const allPuzzles = getAllRecordedPuzzles();
+      const totalAttempts = s.totalCorrect + s.totalIncorrect;
+      const totalDurationSec = getTotalActiveDurationSec(allPuzzles);
+      const dragTotal = s.dragCorrect + s.dragIncorrect;
+      const tapTotal = s.tapCorrect + s.tapIncorrect;
+      const hintOnTotal = s.hintOnCorrect + s.hintOnIncorrect;
+      const hintOffTotal = s.hintOffCorrect + s.hintOffIncorrect;
+      const sizesList = Array.from(s.pieceCountsUsed).sort((a, b) => a - b);
+
+      const dateStr = s.startedAt.toLocaleDateString(undefined, {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+      const timeStr = s.startedAt.toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const durText = totalAttempts > 0
+        ? `Active play: ${formatDuration(totalDurationSec)}`
+        : 'No placement attempts yet';
+      els.dataSessionMeta.textContent = `${dateStr}, ${timeStr} • ${durText}`;
+
+      // Headline metrics
+      els.metricPuzzles.textContent = String(s.puzzlesCompleted);
+      els.metricPuzzlesSub.textContent = allPuzzles.length > s.puzzlesCompleted
+        ? `Completed (${allPuzzles.length} attempted)`
+        : 'Puzzles completed';
+
+      els.metricAccuracy.textContent = totalAttempts > 0
+        ? `${Math.round((s.totalCorrect / totalAttempts) * 100)}%`
+        : '—';
+      els.metricAttemptsSub.textContent = `${s.totalCorrect} / ${totalAttempts} attempts`;
+
+      els.metricFirstTry.textContent = s.totalCorrect > 0
+        ? `${Math.round((s.firstTryCorrect / s.totalCorrect) * 100)}%`
+        : '—';
+      els.metricFirstTrySub.textContent = `${s.firstTryCorrect} / ${s.totalCorrect} pieces`;
+
+      els.metricErrors.textContent = String(s.totalIncorrect);
+      if (s.totalCorrect > 0) {
+        const avgSec = (totalDurationSec / s.totalCorrect).toFixed(1);
+        els.metricPaceSub.textContent = `Errors • ${avgSec}s / piece`;
+      } else {
+        els.metricPaceSub.textContent = 'Incorrect attempts';
+      }
+
+      // Breakdown cards
+      els.breakdownDrag.textContent = formatRatio(s.dragCorrect, dragTotal);
+      els.breakdownTap.textContent = formatRatio(s.tapCorrect, tapTotal);
+      els.breakdownSizes.textContent = sizesList.length > 0
+        ? sizesList.map((n) => `${n}-pc`).join(', ')
+        : `${state.pieceCount}-pc (current)`;
+
+      els.breakdownHintOn.textContent = formatRatio(s.hintOnCorrect, hintOnTotal);
+      els.breakdownHintOff.textContent = formatRatio(s.hintOffCorrect, hintOffTotal);
+      els.breakdownAudio.textContent = totalAttempts > 0
+        ? `${s.soundOnAttempts} ON / ${s.soundOffAttempts} Muted`
+        : (state.soundEnabled ? 'Sound ON' : 'Muted');
+
+      // Puzzle log table
+      els.puzzleLogContainer.innerHTML = '';
+      if (allPuzzles.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-4 text-sm font-bold text-[#556677] text-center';
+        empty.textContent = 'No puzzle attempts recorded yet in this session.';
+        els.puzzleLogContainer.appendChild(empty);
+      } else {
+        const table = document.createElement('table');
+        table.className = 'data-log-table';
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Size</th>
+              <th>Status</th>
+              <th>Accuracy</th>
+              <th>First-Try</th>
+              <th>Drag / Tap</th>
+              <th>Hint</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector('tbody');
+
+        allPuzzles.forEach((p, idx) => {
+          const pTotal = p.correct + p.incorrect;
+          const pDrag = p.dragCorrect + p.dragIncorrect;
+          const pTap = p.tapCorrect + p.tapIncorrect;
+          const tr = document.createElement('tr');
+
+          const statusClass = p.completed ? 'status-pill done' : 'status-pill partial';
+          const cells = [
+            `${idx + 1}. ${p.pictureLabel}`,
+            `${p.pieceCount} pcs`,
+            null,
+            formatRatio(p.correct, pTotal),
+            p.correct > 0 ? `${p.firstTryCorrect}/${p.correct}` : '—',
+            `${pDrag} / ${pTap}`,
+            getHintLabelForRecord(p),
+            formatDuration(p.durationSec)
+          ];
+
+          cells.forEach((val, cellIdx) => {
+            const td = document.createElement('td');
+            if (cellIdx === 2) {
+              const span = document.createElement('span');
+              span.className = statusClass;
+              span.textContent = p.status;
+              td.appendChild(span);
+            } else {
+              td.textContent = val;
+            }
+            tr.appendChild(td);
+          });
+
+          tbody.appendChild(tr);
+        });
+
+        els.puzzleLogContainer.appendChild(table);
+      }
+
+      // Plain-text objective summary
+      els.dataPlainText.value = buildObjectivePlainText();
+    }
+
+    function openDataModal() {
+      renderSessionDataModal();
+      disarmDataResetButton();
+      els.dataModal.classList.remove('hidden');
+    }
+
+    function closeDataModal() {
+      disarmDataResetButton();
+      els.dataModal.classList.add('hidden');
+    }
+
+    function disarmDataResetButton() {
+      dataModalState.resetArmed = false;
+      clearTimeout(dataModalState.resetConfirmTimer);
+      els.btnDataResetSession.textContent = 'Reset Session Data';
+    }
+
+    async function copyObjectiveDataToClipboard() {
+      const text = buildObjectivePlainText();
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.top = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(temp);
+      }
+
+      const originalLabel = els.btnDataCopy.textContent;
+      els.btnDataCopy.textContent = copied ? 'Copied!' : 'Select & Copy';
+      setTimeout(() => {
+        els.btnDataCopy.textContent = originalLabel;
+      }, 1800);
+    }
+
+    function downloadObjectiveDataTxt() {
+      const text = buildObjectivePlainText();
+      const isoDate = state.session.startedAt.toISOString().slice(0, 10);
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Jigsaw-Session-Data-${isoDate}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function printObjectiveData() {
+      els.dataPrintArea.textContent = buildObjectivePlainText();
+      window.print();
+    }
+
+    /* =========================================================================
+       FULLSCREEN MANAGEMENT (AUTO ON FIRST GESTURE + MANUAL TOGGLE)
+       ========================================================================= */
+    const fsState = {
+      autoAttemptedOnClick: false,
+      userExited: false
+    };
+
+    function isStandaloneMode() {
+      return Boolean(
+        window.navigator.standalone ||
+        (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches
+        ))
+      );
+    }
+
+    function supportsFullscreenApi() {
+      const el = document.documentElement;
+      const hasMethod = Boolean(el.requestFullscreen || el.webkitRequestFullscreen);
+      const enabled = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+      return hasMethod && enabled && !isStandaloneMode();
+    }
+
+    function isFullscreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function syncFullscreenButtonUI() {
+      if (!els.btnFullscreen) return;
+      const supported = supportsFullscreenApi();
+      els.btnFullscreen.classList.toggle('hidden', !supported);
+      if (!supported) return;
+
+      const active = isFullscreenActive();
+      els.btnFullscreen.setAttribute('aria-pressed', String(active));
+      els.btnFullscreen.setAttribute('aria-label', active ? 'Exit full screen' : 'Enter full screen');
+      els.btnFullscreen.classList.toggle('active-toggle', active);
+      els.fsIconEnter.classList.toggle('hidden', active);
+      els.fsIconExit.classList.toggle('hidden', !active);
+    }
+
+    async function requestAppFullscreen() {
+      if (!supportsFullscreenApi() || isFullscreenActive()) return false;
+      const el = document.documentElement;
+      try {
+        if (el.requestFullscreen) {
+          try {
+            await el.requestFullscreen({ navigationUI: 'hide' });
+          } catch (optErr) {
+            await el.requestFullscreen();
+          }
+          return true;
+        }
+        if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+          return true;
+        }
+      } catch (err) {
+        return false;
+      }
+      return false;
+    }
+
+    async function exitAppFullscreen() {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (err) {
+        // Ignore gracefully
+      }
+    }
+
+    function setupAutoFullscreen() {
+      syncFullscreenButtonUI();
+      if (!supportsFullscreenApi()) return;
+
+      // Attempt immediately on load (works in kiosk/embedded environments; silently skipped by standard browsers)
+      requestAppFullscreen().then(() => syncFullscreenButtonUI());
+
+      // Standard browsers require a user gesture: enter fullscreen automatically on the very first interaction
+      const onFirstGesture = (e) => {
+        if (fsState.userExited || isFullscreenActive()) {
+          cleanupAutoFs();
+          return;
+        }
+        // Do not fight the user if their first tap is directly on the fullscreen button itself
+        if (els.btnFullscreen && els.btnFullscreen.contains(e.target)) {
+          cleanupAutoFs();
+          return;
+        }
+        requestAppFullscreen().then((ok) => {
+          syncFullscreenButtonUI();
+          if (ok || isFullscreenActive() || e.type === 'click') {
+            fsState.autoAttemptedOnClick = true;
+            cleanupAutoFs();
+          }
+        });
+      };
+
+      const cleanupAutoFs = () => {
+        document.removeEventListener('pointerdown', onFirstGesture, true);
+        document.removeEventListener('click', onFirstGesture, true);
+      };
+
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
+    }
+
+    /* =========================================================================
        EVENT WIRING & RESIZE HANDLING
        ========================================================================= */
     let resizeTimer = null;
 
     function handleResize() {
       if (state.pictures.length === 0 || state.pieces.length === 0) return;
+      updateProgressBadge(false);
       computeBoardDimensions();
       buildBoardImageCanvas();
       renderPieceCanvases();
@@ -2438,14 +3451,51 @@
         playSelectTone();
         openPictureModal();
       });
-
       els.btnClosePicModal.addEventListener('click', closePictureModal);
       els.pictureModal.addEventListener('click', (e) => {
         if (e.target === els.pictureModal) closePictureModal();
       });
       els.photoUploadInput.addEventListener('change', handlePhotoUpload);
 
-      // Direct one-tap size toggle: 4 -> 6 -> 8 -> 4
+      els.btnSessionData.addEventListener('click', () => {
+        playSelectTone();
+        openDataModal();
+      });
+      els.btnCloseDataModal.addEventListener('click', closeDataModal);
+      els.dataModal.addEventListener('click', (e) => {
+        if (e.target === els.dataModal) closeDataModal();
+      });
+
+      els.btnDataCopy.addEventListener('click', () => {
+        playSelectTone();
+        copyObjectiveDataToClipboard();
+      });
+      els.btnDataDownload.addEventListener('click', () => {
+        playSelectTone();
+        downloadObjectiveDataTxt();
+      });
+      els.btnDataPrint.addEventListener('click', () => {
+        playSelectTone();
+        printObjectiveData();
+      });
+      els.btnDataResetSession.addEventListener('click', () => {
+        if (!dataModalState.resetArmed) {
+          dataModalState.resetArmed = true;
+          els.btnDataResetSession.textContent = 'Tap Again to Reset';
+          dataModalState.resetConfirmTimer = setTimeout(disarmDataResetButton, 3500);
+          return;
+        }
+        disarmDataResetButton();
+        const pic = state.pictures[state.currentPictureIndex];
+        state.session = createFreshSession();
+        state.session.currentPuzzle = createPuzzleRecord(pic ? pic.label : 'Picture 1', state.pieceCount);
+        state.pieces.forEach((p) => {
+          if (!p.placed) p.hadIncorrectAttempt = false;
+        });
+        renderSessionDataModal();
+        playSelectTone();
+      });
+
       els.btnSize.addEventListener('click', () => {
         const currentIdx = PIECE_SIZES.indexOf(state.pieceCount);
         state.pieceCount = PIECE_SIZES[(currentIdx + 1) % PIECE_SIZES.length];
@@ -2453,17 +3503,40 @@
         buildPuzzle();
       });
 
-      // Toggle faint picture guide on the board
       els.btnHint.addEventListener('click', () => {
         state.hintEnabled = !state.hintEnabled;
         els.btnHint.setAttribute('aria-pressed', String(state.hintEnabled));
         els.btnHint.classList.toggle('active-toggle', state.hintEnabled);
-        els.hintBtnLabel.textContent = state.hintEnabled ? 'Hint: On' : 'Hint: Off';
+        els.hintIconOn.classList.toggle('hidden', !state.hintEnabled);
+        els.hintIconOff.classList.toggle('hidden', state.hintEnabled);
+        els.hintStateSuffix.textContent = state.hintEnabled ? ': On' : ': Off';
         playSelectTone();
         drawBoard();
       });
 
-      // Toggle sound effects
+      els.btnFullscreen.addEventListener('click', async () => {
+        playSelectTone();
+        if (isFullscreenActive()) {
+          fsState.userExited = true;
+          await exitAppFullscreen();
+        } else {
+          fsState.userExited = false;
+          await requestAppFullscreen();
+        }
+        syncFullscreenButtonUI();
+      });
+
+      const onFullscreenChange = () => {
+        if (!isFullscreenActive() && fsState.autoAttemptedOnClick) {
+          fsState.userExited = true;
+        }
+        syncFullscreenButtonUI();
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(handleResize, 120);
+      };
+      document.addEventListener('fullscreenchange', onFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
       els.btnSound.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
         els.btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
@@ -2474,13 +3547,11 @@
         if (state.soundEnabled) playSelectTone();
       });
 
-      // Restart current puzzle
       els.btnRestart.addEventListener('click', () => {
         playSelectTone();
         buildPuzzle();
       });
 
-      // Completion banner actions
       els.btnPlayAgain.addEventListener('click', () => {
         playSelectTone();
         buildPuzzle();
@@ -2502,6 +3573,7 @@
         resizeTimer = setTimeout(handleResize, 220);
       });
 
+      setupAutoFullscreen();
       loadBankPictures();
     }
 
